@@ -1,0 +1,46 @@
+.git
+.gitignore
+
+# Local/agent workflow state
+AGENTS.md
+.auto-dev
+.codex-tasks
+
+# macOS/system metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# IDE/editor local files
+.idea
+*.iml
+.vscode
+.fleet
+.zed
+.settings
+.project
+.classpath
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+secrets
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# Generated artifacts
+tmp
+bin
+coverage.out
+*.test
+openai-tems-sso-oidc

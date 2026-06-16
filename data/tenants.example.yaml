@@ -1,0 +1,53 @@
+# Copy this file to data/tenants.yaml for private multi-tenant deployments.
+# Keep data/tenants.yaml untracked because it contains client secrets and login codes.
+server:
+  port: "8080"
+  default_host: "sso.example.com"
+
+tenants:
+  - name: "example-main"
+    hosts:
+      - "sso.example.com"
+    public_issuer: "https://sso.example.com"
+    oidc_client_id: "openai-business-client-id"
+    oidc_client_secret: "change-me-client-secret"
+    oidc_allowed_redirect_uris:
+      - "https://example.openai.com/oidc/callback"
+    allowed_email_domains:
+      - "example.com"
+      - "example.org"
+    require_login_code: true
+    login_code: "plain:change-me-login-code"
+    lock_email_from_login_hint: true
+    enable_turnstile: false
+    turnstile_site_key: ""
+    turnstile_secret_key: ""
+    oidc_signing_key_path: "/app/secrets/example-main-signing-key.pem"
+    oidc_key_id: "example-main-key"
+    oidc_auto_generate_signing_key: true
+    oidc_auth_code_ttl: "5m"
+    oidc_access_token_ttl: "1h"
+    oidc_id_token_ttl: "1h"
+
+  - name: "example-alt"
+    hosts:
+      - "alt-sso.example.com"
+    public_issuer: "https://alt-sso.example.com"
+    oidc_client_id: "openai-business-alt-client-id"
+    oidc_client_secret: "change-me-alt-client-secret"
+    oidc_allowed_redirect_uris:
+      - "https://example.openai.com/oidc/callback"
+    allowed_email_domains:
+      - "alt.example.com"
+    require_login_code: false
+    login_code: ""
+    lock_email_from_login_hint: true
+    enable_turnstile: false
+    turnstile_site_key: ""
+    turnstile_secret_key: ""
+    oidc_signing_key_path: "/app/secrets/example-alt-signing-key.pem"
+    oidc_key_id: "example-alt-key"
+    oidc_auto_generate_signing_key: true
+    oidc_auth_code_ttl: "5m"
+    oidc_access_token_ttl: "1h"
+    oidc_id_token_ttl: "1h"

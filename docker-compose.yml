@@ -1,0 +1,26 @@
+name: openai-team-sso-oidc
+
+services:
+  oidc:
+    image: ${OIDC_IMAGE:-ghcr.io/otso2200/oai-team-sso-oidc:latest}
+    restart: unless-stopped
+    user: "${APP_UID:-10001}:${APP_GID:-10001}"
+    env_file:
+      - path: ${ENV_FILE:-.env}
+        required: false
+    ports:
+      - "${APP_PORT:-8080}:${PORT:-8080}"
+    volumes:
+      - ./secrets/oidc_secrets:/app/secrets
+      - ./data:/app/data
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- \"http://127.0.0.1:$${PORT:-8080}/healthz\" | grep -q '\"status\":\"ok\"'"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+

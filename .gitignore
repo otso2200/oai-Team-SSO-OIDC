@@ -1,0 +1,45 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# Local data and generated artifacts
+data/*
+!data/.gitkeep
+!data/*.example.yaml
+bin/
+tmp/
+coverage.out
+*.test
+
+# macOS/system metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# IDE/editor local files
+.idea/
+*.iml
+.vscode/
+.fleet/
+.zed/
+.settings/
+.project
+.classpath
+
+# Agent/local workflow state
+.auto-dev/
+.codex-tasks/
+AGENTS.md
